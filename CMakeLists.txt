@@ -1,64 +1,42 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(Account_Database)
+project(Account_Database LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 
 # ==========================================
-# GLFW
+# raylib (FetchContent)
 # ==========================================
 
-set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+include(FetchContent)
 
-add_subdirectory(
-        ${CMAKE_SOURCE_DIR}/external/glfw
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(BUILD_GAMES    OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+        raylib
+        GIT_REPOSITORY https://github.com/raysan5/raylib.git
+        GIT_TAG 5.5
+        GIT_SHALLOW TRUE
 )
-
-
-# ==========================================
-# Dear ImGui
-# ==========================================
-
-set(IMGUI_DIR
-        ${CMAKE_SOURCE_DIR}/external/imgui
-)
-
-set(IMGUI_SOURCES
-
-        # Core ImGui
-        ${IMGUI_DIR}/imgui.cpp
-        ${IMGUI_DIR}/imgui_draw.cpp
-        ${IMGUI_DIR}/imgui_tables.cpp
-        ${IMGUI_DIR}/imgui_widgets.cpp
-
-        # GLFW backend
-        ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
-
-        # OpenGL3 backend
-        ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
-)
+FetchContent_MakeAvailable(raylib)
 
 
 # ==========================================
 # Bank Management System
 # ==========================================
 
-add_executable(Account_Database
+add_executable(Account_Database WIN32
 
         # GUI entry point
-        WIN32 gui.cpp
+        gui.cpp
 
         # Banking system
         src/Account.cpp
         src/Bank.cpp
         src/Transaction.cpp
-
-        # Dear ImGui
-        ${IMGUI_SOURCES}
 )
 
 
@@ -70,13 +48,6 @@ target_include_directories(Account_Database PRIVATE
 
         # Banking system headers
         ${CMAKE_SOURCE_DIR}/include
-
-        # Dear ImGui
-        ${IMGUI_DIR}
-        ${IMGUI_DIR}/backends
-
-        # GLFW
-        ${CMAKE_SOURCE_DIR}/external/glfw/include
 )
 
 
@@ -86,12 +57,16 @@ target_include_directories(Account_Database PRIVATE
 
 target_link_libraries(Account_Database PRIVATE
 
-        # GLFW
-        glfw
-
-        # OpenGL / Windows libraries
-        opengl32
-        gdi32
-        user32
-        shell32
+        # raylib
+        raylib
 )
+
+if(WIN32)
+    target_link_libraries(Account_Database PRIVATE
+            winmm
+            gdi32
+            user32
+            shell32
+            opengl32
+    )
+endif()
