@@ -1,13 +1,11 @@
-#include "imgui.h"
-#include "imgui_impl_glfw.h"
-#include "imgui_impl_opengl3.h"
-
+#include "raylib.h"
 #include "../include/Bank.h"
 
-#include <GLFW/glfw3.h>
-
-#include <string>
+#include <algorithm>
+#include <cmath>
 #include <cstdio>
+#include <cstring>
+#include <string>
 
 enum class Screen
 {
@@ -22,1411 +20,730 @@ enum class Screen
     AccountDetails
 };
 
-void CenterText(const char* text)
+enum class ActiveField
 {
-    float width = ImGui::CalcTextSize(text).x;
+    None,
+    CreateAccountNum,
+    CreateName,
+    CreatePin,
+    CreateDeposit,
+    LoginAccountNum,
+    LoginPin,
+    DepositAmount,
+    WithdrawAmount,
+    TransferRecipient,
+    TransferAmount
+};
 
-    ImGui::SetCursorPosX(
-        (ImGui::GetWindowWidth() - width) / 2.0f
+namespace Theme
+{
+    const Color Bg          = { 10, 10, 15, 255 };
+    const Color Panel       = { 24, 27, 36, 255 };
+    const Color PanelBorder = { 58, 66, 86, 255 };
+    const Color InputBg     = { 16, 18, 25, 255 };
+    const Color InputActive = { 70, 130, 220, 255 };
+    const Color Button      = { 42, 50, 68, 255 };
+    const Color ButtonHover = { 62, 76, 104, 255 };
+    const Color Accent      = { 52, 112, 205, 255 };
+    const Color Text        = { 235, 238, 245, 255 };
+    const Color Muted       = { 160, 168, 184, 255 };
+    const Color Success     = { 76, 195, 128, 255 };
+    const Color Error       = { 235, 92, 92, 255 };
+}
+
+void DrawCenteredText(const char* text, int y, int fontSize, Color color)
+{
+    int width = MeasureText(text, fontSize);
+    DrawText(text, (GetScreenWidth() - width) / 2, y, fontSize, color);
+}
+
+bool DrawButton(Rectangle bounds, const char* label, int fontSize = 22, Color baseColor = Theme::Button)
+{
+    Vector2 mouse = GetMousePosition();
+    bool hovered = CheckCollisionPointRec(mouse, bounds);
+    bool clicked = hovered && IsMouseButtonReleased(MOUSE_BUTTON_LEFT);
+
+    Color fill = hovered ? Theme::ButtonHover : baseColor;
+    DrawRectangleRec(bounds, fill);
+    DrawRectangleLinesEx(bounds, 1.5f, hovered ? Theme::InputActive : Theme::PanelBorder);
+
+    int textWidth = MeasureText(label, fontSize);
+    int textX = static_cast<int>(bounds.x + (bounds.width - textWidth) / 2.0f);
+    int textY = static_cast<int>(bounds.y + (bounds.height - fontSize) / 2.0f);
+    DrawText(label, textX, textY, fontSize, Theme::Text);
+
+    return clicked;
+}
+
+void UpdateTextBuffer(char* buffer, int maxLen, bool numericOnly, bool allowDecimal)
+{
+    int len = static_cast<int>(std::strlen(buffer));
+
+    int ch = GetCharPressed();
+    while (ch > 0)
+    {
+        if (len < maxLen - 1)
+        {
+            bool valid = false;
+            if (numericOnly)
+            {
+                if (ch >= '0' && ch <= '9')
+                    valid = true;
+                else if (allowDecimal && ch == '.' && std::strchr(buffer, '.') == nullptr)
+                    valid = true;
+            }
+            else if (ch >= 32 && ch <= 126)
+            {
+                valid = true;
+            }
+
+            if (valid)
+            {
+                buffer[len++] = static_cast<char>(ch);
+                buffer[len] = '\0';
+            }
+        }
+        ch = GetCharPressed();
+    }
+
+    if (IsKeyPressed(KEY_BACKSPACE) && len > 0)
+    {
+        buffer[len - 1] = '\0';
+    }
+}
+
+void DrawTextInput(
+    Rectangle bounds,
+    const char* label,
+    char* buffer,
+    int maxLen,
+    ActiveField field,
+    ActiveField& activeField,
+    bool password = false,
+    bool numericOnly = false,
+    bool allowDecimal = false
+)
+{
+    DrawText(label, static_cast<int>(bounds.x), static_cast<int>(bounds.y - 26), 20, Theme::Muted);
+
+    Vector2 mouse = GetMousePosition();
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    {
+        if (CheckCollisionPointRec(mouse, bounds))
+            activeField = field;
+        else if (activeField == field)
+            activeField = ActiveField::None;
+    }
+
+    bool isFocused = (activeField == field);
+    if (isFocused)
+        UpdateTextBuffer(buffer, maxLen, numericOnly, allowDecimal);
+
+    DrawRectangleRec(bounds, Theme::InputBg);
+    DrawRectangleLinesEx(bounds, isFocused ? 2.0f : 1.5f, isFocused ? Theme::InputActive : Theme::PanelBorder);
+
+    std::string display;
+    if (password)
+        display.assign(std::strlen(buffer), '*');
+    else
+        display = buffer;
+
+    if (isFocused && (static_cast<int>(GetTime() * 2.0) % 2 == 0))
+        display.push_back('|');
+
+    DrawText(
+        display.c_str(),
+        static_cast<int>(bounds.x + 14),
+        static_cast<int>(bounds.y + (bounds.height - 22) / 2.0f),
+        22,
+        Theme::Text
     );
+}
 
-    ImGui::Text("%s", text);
+int ParseIntSafe(const char* buf)
+{
+    if (buf[0] == '\0') return 0;
+    try { return std::stoi(buf); }
+    catch (...) { return 0; }
+}
+
+double ParseDoubleSafe(const char* buf)
+{
+    if (buf[0] == '\0') return 0.0;
+    try { return std::stod(buf); }
+    catch (...) { return 0.0; }
 }
 
 int main()
 {
-    if (!glfwInit())
-        return -1;
+    const int screenWidth = 1200;
+    const int screenHeight = 750;
 
-    glfwWindowHint(
-        GLFW_CONTEXT_VERSION_MAJOR,
-        3
-    );
-
-    glfwWindowHint(
-        GLFW_CONTEXT_VERSION_MINOR,
-        3
-    );
-
-    glfwWindowHint(
-        GLFW_OPENGL_PROFILE,
-        GLFW_OPENGL_CORE_PROFILE
-    );
-
-    GLFWwindow* window = glfwCreateWindow(
-        1200,
-        750,
-        "Account Database made by Aarush Nandi",
-        nullptr,
-        nullptr
-    );
-
-    if (!window)
-    {
-        glfwTerminate();
-        return -1;
-    }
-
-    glfwMakeContextCurrent(window);
-
-    glfwSwapInterval(1);
-
-    IMGUI_CHECKVERSION();
-
-    ImGui::CreateContext();
-
-    ImGuiIO& io = ImGui::GetIO();
-
-    (void)io;
-
-    ImGui::StyleColorsDark();
-
-    io.FontGlobalScale = 1.35f;
-
-    ImGui::GetStyle().WindowPadding =
-        ImVec2(25, 25);
-
-    ImGui::GetStyle().ItemSpacing =
-        ImVec2(15, 15);
-
-    ImGui::GetStyle().FramePadding =
-        ImVec2(12, 10);
-
-    ImGui_ImplGlfw_InitForOpenGL(
-        window,
-        true
-    );
-
-    ImGui_ImplOpenGL3_Init(
-        "#version 330"
-    );
+    InitWindow(screenWidth, screenHeight, "Account Database made by Aarush Nandi");
+    SetTargetFPS(60);
 
     Bank bank;
-
-    Screen currentScreen =
-        Screen::MainMenu;
-
+    Screen currentScreen = Screen::MainMenu;
+    ActiveField activeField = ActiveField::None;
     Account* loggedInAccount = nullptr;
 
-    int accountNumber = 0;
-
+    // Create Account state
+    char accountNumBuf[32] = "";
     char name[100] = "";
-
     char pin[20] = "";
-
-    double initialDeposit = 0.0;
-
+    char initialDepositBuf[32] = "";
     bool accountCreated = false;
-
     bool accountCreateError = false;
-
     std::string accountCreateMessage;
 
-    int loginAccountNumber = 0;
-
+    // Login state
+    char loginAccountNumBuf[32] = "";
     char loginPin[20] = "";
-
     bool loginError = false;
-
     std::string loginErrorMessage;
 
-    double depositAmount = 0.0;
-
+    // Deposit state
+    char depositBuf[32] = "";
     bool depositMessage = false;
-
+    bool depositIsError = false;
     std::string depositStatus;
 
-    double withdrawAmount = 0.0;
-
+    // Withdraw state
+    char withdrawBuf[32] = "";
     bool withdrawMessage = false;
-
+    bool withdrawIsError = false;
     std::string withdrawStatus;
 
-    int recipientAccountNumber = 0;
-
-    double transferAmount = 0.0;
-
+    // Transfer state
+    char recipientBuf[32] = "";
+    char transferAmountBuf[32] = "";
     bool transferMessage = false;
-
+    bool transferIsError = false;
     std::string transferStatus;
 
-    while (!glfwWindowShouldClose(window))
+    // Transactions scroll offset
+    float txScrollY = 0.0f;
+
+    while (!WindowShouldClose())
     {
-        glfwPollEvents();
+        BeginDrawing();
+        ClearBackground(Theme::Bg);
 
-        ImGui_ImplOpenGL3_NewFrame();
-
-        ImGui_ImplGlfw_NewFrame();
-
-        ImGui::NewFrame();
-
-        ImGui::SetNextWindowPos(
-            ImVec2(0, 0)
-        );
-
-        ImGui::SetNextWindowSize(
-            ImGui::GetIO().DisplaySize
-        );
-
-        ImGui::Begin(
-            "Account Database",
-            nullptr,
-
-            ImGuiWindowFlags_NoResize |
-            ImGuiWindowFlags_NoMove |
-            ImGuiWindowFlags_NoCollapse |
-            ImGuiWindowFlags_NoTitleBar
-        );
+        int w = GetScreenWidth();
 
         if (currentScreen == Screen::MainMenu)
         {
-            ImGui::SetCursorPosY(90);
+            DrawCenteredText("ACCOUNT DATABASE (A PROJECT MADE BY AARUSH NANDI)", 95, 28, Theme::Text);
+            DrawCenteredText("Welcome to your digital bank", 138, 22, Theme::Muted);
 
-            CenterText(
-                "ACCOUNT DATABASE (A PROJECT MADE BY AARUSH NANDI)"
-            );
+            float btnW = 360.0f;
+            float btnH = 62.0f;
+            float btnX = (w - btnW) / 2.0f;
 
-            ImGui::Spacing();
-
-            CenterText(
-                "Welcome to your digital bank"
-            );
-
-            ImGui::Spacing();
-            ImGui::Spacing();
-            ImGui::Spacing();
-
-            float buttonWidth = 350;
-
-            float buttonHeight = 60;
-
-            float buttonX =
-                (ImGui::GetWindowWidth() - buttonWidth)
-                / 2.0f;
-
-            ImGui::SetCursorPosX(buttonX);
-
-            if (ImGui::Button(
-                    "CREATE ACCOUNT",
-                    ImVec2(
-                        buttonWidth,
-                        buttonHeight
-                    )))
+            if (DrawButton({ btnX, 230, btnW, btnH }, "CREATE ACCOUNT", 22, Theme::Accent))
             {
-                accountNumber = 0;
-
-                name[0] = '\0';
-
-                pin[0] = '\0';
-
-                initialDeposit = 0;
-
-                accountCreated = false;
-
-                accountCreateError = false;
-
+                accountNumBuf[0] = name[0] = pin[0] = initialDepositBuf[0] = '\0';
+                accountCreated = accountCreateError = false;
                 accountCreateMessage.clear();
-
-                currentScreen =
-                    Screen::CreateAccount;
+                activeField = ActiveField::None;
+                currentScreen = Screen::CreateAccount;
             }
 
-            ImGui::Spacing();
-
-            ImGui::SetCursorPosX(buttonX);
-
-            if (ImGui::Button(
-                    "LOGIN",
-                    ImVec2(
-                        buttonWidth,
-                        buttonHeight
-                    )))
+            if (DrawButton({ btnX, 315, btnW, btnH }, "LOGIN"))
             {
-                loginAccountNumber = 0;
-
-                loginPin[0] = '\0';
-
+                loginAccountNumBuf[0] = loginPin[0] = '\0';
                 loginError = false;
-
                 loginErrorMessage.clear();
-
-                currentScreen =
-                    Screen::Login;
+                activeField = ActiveField::None;
+                currentScreen = Screen::Login;
             }
 
-            ImGui::Spacing();
-
-            ImGui::SetCursorPosX(buttonX);
-
-            if (ImGui::Button(
-                    "EXIT",
-                    ImVec2(
-                        buttonWidth,
-                        buttonHeight
-                    )))
+            if (DrawButton({ btnX, 400, btnW, btnH }, "EXIT"))
             {
-                glfwSetWindowShouldClose(
-                    window,
-                    true
-                );
+                break;
             }
         }
-
-        else if (
-            currentScreen ==
-            Screen::CreateAccount
-        )
+        else if (currentScreen == Screen::CreateAccount)
         {
-            ImGui::SetCursorPosY(45);
+            DrawCenteredText("CREATE ACCOUNT", 40, 30, Theme::Text);
 
-            CenterText(
-                "CREATE ACCOUNT"
-            );
+            float formW = 620.0f;
+            float formX = (w - formW) / 2.0f;
+            Rectangle panel = { formX, 95, formW, 600 };
+            DrawRectangleRec(panel, Theme::Panel);
+            DrawRectangleLinesEx(panel, 1.5f, Theme::PanelBorder);
 
-            ImGui::Spacing();
+            float fieldW = formW - 60.0f;
+            float fieldX = formX + 30.0f;
 
-            float formWidth = 600;
+            DrawTextInput({ fieldX, 145, fieldW, 46 }, "Account Number", accountNumBuf, sizeof(accountNumBuf),
+                          ActiveField::CreateAccountNum, activeField, false, true, false);
+            DrawTextInput({ fieldX, 235, fieldW, 46 }, "Full Name", name, sizeof(name),
+                          ActiveField::CreateName, activeField);
+            DrawTextInput({ fieldX, 325, fieldW, 46 }, "PIN", pin, sizeof(pin),
+                          ActiveField::CreatePin, activeField, true);
+            DrawTextInput({ fieldX, 415, fieldW, 46 }, "Initial Deposit", initialDepositBuf, sizeof(initialDepositBuf),
+                          ActiveField::CreateDeposit, activeField, false, true, true);
 
-            ImGui::SetCursorPosX(
-                (ImGui::GetWindowWidth() - formWidth)
-                / 2.0f
-            );
-
-            ImGui::BeginChild(
-                "CreateAccount",
-                ImVec2(
-                    formWidth,
-                    560
-                ),
-                true
-            );
-
-            ImGui::Text(
-                "Account Number"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputInt(
-                "##AccountNumber",
-                &accountNumber
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Full Name"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputText(
-                "##Name",
-                name,
-                sizeof(name)
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "PIN"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputText(
-                "##PIN",
-                pin,
-                sizeof(pin),
-                ImGuiInputTextFlags_Password
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Initial Deposit"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputDouble(
-                "##InitialDeposit",
-                &initialDeposit,
-                0,
-                0,
-                "%.2f"
-            );
-
-            ImGui::Spacing();
-            ImGui::Spacing();
-
-            if (ImGui::Button(
-                    "CREATE ACCOUNT",
-                    ImVec2(
-                        290,
-                        60
-                    )))
+            float halfW = (fieldW - 20.0f) / 2.0f;
+            if (DrawButton({ fieldX, 495, halfW, 56 }, "CREATE ACCOUNT", 20, Theme::Accent))
             {
-                accountCreated = false;
-
-                accountCreateError = false;
-
+                accountCreated = accountCreateError = false;
                 accountCreateMessage.clear();
 
+                int acctNum = ParseIntSafe(accountNumBuf);
+                double initDep = ParseDoubleSafe(initialDepositBuf);
                 std::string accountName(name);
-
                 std::string accountPin(pin);
 
-                if (accountNumber <= 0)
+                if (acctNum <= 0)
                 {
                     accountCreateError = true;
-
-                    accountCreateMessage =
-                        "Account number must be greater than 0.";
+                    accountCreateMessage = "Account number must be greater than 0.";
                 }
-
                 else if (accountName.empty())
                 {
                     accountCreateError = true;
-
-                    accountCreateMessage =
-                        "Please enter your name.";
+                    accountCreateMessage = "Please enter your name.";
                 }
-
                 else if (accountPin.empty())
                 {
                     accountCreateError = true;
-
-                    accountCreateMessage =
-                        "Please create a PIN.";
+                    accountCreateMessage = "Please create a PIN.";
                 }
-
-                else if (initialDeposit < 0)
+                else if (initDep < 0.0)
                 {
                     accountCreateError = true;
-
-                    accountCreateMessage =
-                        "Initial deposit cannot be negative.";
+                    accountCreateMessage = "Initial deposit cannot be negative.";
                 }
-
+                else if (bank.createAccount(acctNum, accountName, accountPin, initDep))
+                {
+                    accountCreated = true;
+                }
                 else
                 {
-                    bool success =
-                        bank.createAccount(
-                            accountNumber,
-                            accountName,
-                            accountPin,
-                            initialDeposit
-                        );
-
-                    if (success)
-                    {
-                        accountCreated = true;
-                    }
-                    else
-                    {
-                        accountCreateError = true;
-
-                        accountCreateMessage =
-                            "An account with this number "
-                            "already exists.";
-                    }
+                    accountCreateError = true;
+                    accountCreateMessage = "An account with this number already exists.";
                 }
             }
 
-            ImGui::SameLine();
-
-            if (ImGui::Button(
-                    "BACK",
-                    ImVec2(
-                        290,
-                        60
-                    )))
+            if (DrawButton({ fieldX + halfW + 20.0f, 495, halfW, 56 }, "BACK", 20))
             {
-                currentScreen =
-                    Screen::MainMenu;
+                activeField = ActiveField::None;
+                currentScreen = Screen::MainMenu;
             }
-
-            ImGui::Spacing();
 
             if (accountCreated)
             {
-                ImGui::Separator();
-
-                ImGui::Text(
-                    "Account created successfully!"
-                );
-
-                ImGui::Text(
-                    "Account Number: %d",
-                    accountNumber
-                );
-
-                ImGui::Text(
-                    "Name: %s",
-                    name
-                );
-
-                ImGui::Text(
-                    "Balance: Rs. %.2f",
-                    initialDeposit
-                );
+                char line[160];
+                DrawText("Account created successfully!", static_cast<int>(fieldX), 572, 20, Theme::Success);
+                std::snprintf(line, sizeof(line), "Account: %s | Balance: Rs. %.2f",
+                              accountNumBuf, ParseDoubleSafe(initialDepositBuf));
+                DrawText(line, static_cast<int>(fieldX), 602, 19, Theme::Text);
             }
-
-            if (accountCreateError)
+            else if (accountCreateError)
             {
-                ImGui::Separator();
-
-                ImGui::Text(
-                    "ERROR: %s",
-                    accountCreateMessage.c_str()
-                );
+                DrawText(("ERROR: " + accountCreateMessage).c_str(), static_cast<int>(fieldX), 580, 19, Theme::Error);
             }
-
-            ImGui::EndChild();
         }
-
-        else if (
-            currentScreen ==
-            Screen::Login
-        )
+        else if (currentScreen == Screen::Login)
         {
-            ImGui::SetCursorPosY(90);
+            DrawCenteredText("LOGIN", 75, 32, Theme::Text);
 
-            CenterText("LOGIN");
+            float formW = 560.0f;
+            float formX = (w - formW) / 2.0f;
+            Rectangle panel = { formX, 135, formW, 410 };
+            DrawRectangleRec(panel, Theme::Panel);
+            DrawRectangleLinesEx(panel, 1.5f, Theme::PanelBorder);
 
-            ImGui::Spacing();
-            ImGui::Spacing();
+            float fieldW = formW - 60.0f;
+            float fieldX = formX + 30.0f;
 
-            float formWidth = 550;
+            DrawTextInput({ fieldX, 195, fieldW, 48 }, "Account Number", loginAccountNumBuf, sizeof(loginAccountNumBuf),
+                          ActiveField::LoginAccountNum, activeField, false, true, false);
+            DrawTextInput({ fieldX, 290, fieldW, 48 }, "PIN", loginPin, sizeof(loginPin),
+                          ActiveField::LoginPin, activeField, true);
 
-            ImGui::SetCursorPosX(
-                (ImGui::GetWindowWidth() - formWidth)
-                / 2.0f
-            );
-
-            ImGui::BeginChild(
-                "LoginForm",
-                ImVec2(
-                    formWidth,
-                    400
-                ),
-                true
-            );
-
-            ImGui::Text(
-                "Account Number"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputInt(
-                "##LoginAccountNumber",
-                &loginAccountNumber
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "PIN"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputText(
-                "##LoginPin",
-                loginPin,
-                sizeof(loginPin),
-                ImGuiInputTextFlags_Password
-            );
-
-            ImGui::Spacing();
-            ImGui::Spacing();
-
-            if (ImGui::Button(
-                    "LOGIN",
-                    ImVec2(
-                        265,
-                        60
-                    )))
+            float halfW = (fieldW - 20.0f) / 2.0f;
+            if (DrawButton({ fieldX, 380, halfW, 58 }, "LOGIN", 20, Theme::Accent))
             {
                 loginError = false;
-
                 loginErrorMessage.clear();
 
-                Account* account =
-                    bank.findAccount(
-                        loginAccountNumber
-                    );
+                int acctNum = ParseIntSafe(loginAccountNumBuf);
+                Account* account = bank.findAccount(acctNum);
 
                 if (account == nullptr)
                 {
                     loginError = true;
-
-                    loginErrorMessage =
-                        "Account not found.";
+                    loginErrorMessage = "Account not found.";
                 }
-
-                else if (
-                    !account->checkPin(
-                        std::string(loginPin)
-                    )
-                )
+                else if (!account->checkPin(std::string(loginPin)))
                 {
                     loginError = true;
-
-                    loginErrorMessage =
-                        "Incorrect PIN.";
+                    loginErrorMessage = "Incorrect PIN.";
                 }
-
                 else
                 {
-                    loggedInAccount =
-                        account;
-
-                    currentScreen =
-                        Screen::Dashboard;
-
+                    loggedInAccount = account;
                     loginPin[0] = '\0';
+                    activeField = ActiveField::None;
+                    currentScreen = Screen::Dashboard;
                 }
             }
 
-            ImGui::SameLine();
-
-            if (ImGui::Button(
-                    "BACK",
-                    ImVec2(
-                        265,
-                        60
-                    )))
+            if (DrawButton({ fieldX + halfW + 20.0f, 380, halfW, 58 }, "BACK", 20))
             {
-                currentScreen =
-                    Screen::MainMenu;
+                activeField = ActiveField::None;
+                currentScreen = Screen::MainMenu;
             }
 
             if (loginError)
             {
-                ImGui::Separator();
-
-                ImGui::Text(
-                    "ERROR: %s",
-                    loginErrorMessage.c_str()
-                );
+                DrawText(("ERROR: " + loginErrorMessage).c_str(), static_cast<int>(fieldX), 468, 20, Theme::Error);
             }
-
-            ImGui::EndChild();
         }
-
-        else if (
-            currentScreen ==
-            Screen::Dashboard
-        )
+        else if (currentScreen == Screen::Dashboard && loggedInAccount != nullptr)
         {
-            if (loggedInAccount != nullptr)
+            DrawCenteredText("ACCOUNT DASHBOARD", 45, 30, Theme::Text);
+            DrawCenteredText(("Welcome, " + loggedInAccount->getName() + "!").c_str(), 88, 22, Theme::Muted);
+
+            char info[160];
+            std::snprintf(info, sizeof(info), "Account Number: %d    |    Current Balance: Rs. %.2f",
+                          loggedInAccount->getAccountNumber(), loggedInAccount->getBalance());
+            DrawCenteredText(info, 138, 22, Theme::Success);
+
+            float gap = 20.0f;
+            float btnW = 270.0f;
+            float btnH = 66.0f;
+            float leftX = (w - (btnW * 2.0f + gap)) / 2.0f;
+            float rightX = leftX + btnW + gap;
+
+            if (DrawButton({ leftX, 210, btnW, btnH }, "DEPOSIT"))
             {
-                ImGui::SetCursorPosY(45);
-
-                CenterText(
-                    "ACCOUNT DASHBOARD"
-                );
-
-                ImGui::Spacing();
-
-                CenterText(
-                    ("Welcome, " +
-                     loggedInAccount->getName() +
-                     "!").c_str()
-                );
-
-                ImGui::Spacing();
-                ImGui::Separator();
-                ImGui::Spacing();
-
-                ImGui::Text(
-                    "Account Number: %d",
-                    loggedInAccount->getAccountNumber()
-                );
-
-                ImGui::Spacing();
-
-                ImGui::Text(
-                    "Current Balance: Rs. %.2f",
-                    loggedInAccount->getBalance()
-                );
-
-                ImGui::Spacing();
-                ImGui::Spacing();
-
-                float buttonWidth = 260;
-
-                float buttonHeight = 65;
-
-                if (ImGui::Button(
-                        "DEPOSIT",
-                        ImVec2(
-                            buttonWidth,
-                            buttonHeight
-                        )))
-                {
-                    depositAmount = 0;
-
-                    depositMessage = false;
-
-                    depositStatus.clear();
-
-                    currentScreen =
-                        Screen::Deposit;
-                }
-
-                ImGui::SameLine();
-
-                if (ImGui::Button(
-                        "WITHDRAW",
-                        ImVec2(
-                            buttonWidth,
-                            buttonHeight
-                        )))
-                {
-                    withdrawAmount = 0;
-
-                    withdrawMessage = false;
-
-                    withdrawStatus.clear();
-
-                    currentScreen =
-                        Screen::Withdraw;
-                }
-
-                ImGui::Spacing();
-
-                if (ImGui::Button(
-                        "TRANSFER MONEY",
-                        ImVec2(
-                            buttonWidth,
-                            buttonHeight
-                        )))
-                {
-                    recipientAccountNumber = 0;
-
-                    transferAmount = 0;
-
-                    transferMessage = false;
-
-                    transferStatus.clear();
-
-                    currentScreen =
-                        Screen::Transfer;
-                }
-
-                ImGui::SameLine();
-
-                if (ImGui::Button(
-                        "TRANSACTIONS",
-                        ImVec2(
-                            buttonWidth,
-                            buttonHeight
-                        )))
-                {
-                    currentScreen =
-                        Screen::Transactions;
-                }
-
-                ImGui::Spacing();
-
-                if (ImGui::Button(
-                        "ACCOUNT DETAILS",
-                        ImVec2(
-                            buttonWidth * 2 + 15,
-                            buttonHeight
-                        )))
-                {
-                    currentScreen =
-                        Screen::AccountDetails;
-                }
-
-                ImGui::Spacing();
-
-                if (ImGui::Button(
-                        "LOGOUT",
-                        ImVec2(
-                            buttonWidth,
-                            buttonHeight
-                        )))
-                {
-                    loggedInAccount = nullptr;
-
-                    loginAccountNumber = 0;
-
-                    loginPin[0] = '\0';
-
-                    currentScreen =
-                        Screen::MainMenu;
-                }
-
-                ImGui::SameLine();
-
-                if (ImGui::Button(
-                        "EXIT",
-                        ImVec2(
-                            buttonWidth,
-                            buttonHeight
-                        )))
-                {
-                    glfwSetWindowShouldClose(
-                        window,
-                        true
-                    );
-                }
+                depositBuf[0] = '\0';
+                depositMessage = depositIsError = false;
+                depositStatus.clear();
+                activeField = ActiveField::None;
+                currentScreen = Screen::Deposit;
+            }
+            if (DrawButton({ rightX, 210, btnW, btnH }, "WITHDRAW"))
+            {
+                withdrawBuf[0] = '\0';
+                withdrawMessage = withdrawIsError = false;
+                withdrawStatus.clear();
+                activeField = ActiveField::None;
+                currentScreen = Screen::Withdraw;
+            }
+            if (DrawButton({ leftX, 300, btnW, btnH }, "TRANSFER MONEY"))
+            {
+                recipientBuf[0] = transferAmountBuf[0] = '\0';
+                transferMessage = transferIsError = false;
+                transferStatus.clear();
+                activeField = ActiveField::None;
+                currentScreen = Screen::Transfer;
+            }
+            if (DrawButton({ rightX, 300, btnW, btnH }, "TRANSACTIONS"))
+            {
+                txScrollY = 0.0f;
+                currentScreen = Screen::Transactions;
+            }
+            if (DrawButton({ leftX, 390, btnW * 2.0f + gap, btnH }, "ACCOUNT DETAILS"))
+            {
+                currentScreen = Screen::AccountDetails;
+            }
+            if (DrawButton({ leftX, 480, btnW, btnH }, "LOGOUT"))
+            {
+                loggedInAccount = nullptr;
+                loginAccountNumBuf[0] = loginPin[0] = '\0';
+                currentScreen = Screen::MainMenu;
+            }
+            if (DrawButton({ rightX, 480, btnW, btnH }, "EXIT"))
+            {
+                break;
             }
         }
-
-        else if (
-            currentScreen ==
-            Screen::Deposit
-        )
+        else if (currentScreen == Screen::Deposit && loggedInAccount != nullptr)
         {
-            ImGui::SetCursorPosY(70);
+            DrawCenteredText("DEPOSIT MONEY", 65, 30, Theme::Text);
 
-            CenterText(
-                "DEPOSIT MONEY"
-            );
+            float formW = 620.0f;
+            float formX = (w - formW) / 2.0f;
+            Rectangle panel = { formX, 125, formW, 410 };
+            DrawRectangleRec(panel, Theme::Panel);
+            DrawRectangleLinesEx(panel, 1.5f, Theme::PanelBorder);
 
-            ImGui::Spacing();
+            float fieldW = formW - 60.0f;
+            float fieldX = formX + 30.0f;
 
-            float formWidth = 600;
+            char bal[100];
+            std::snprintf(bal, sizeof(bal), "Current Balance: Rs. %.2f", loggedInAccount->getBalance());
+            DrawText(bal, static_cast<int>(fieldX), 160, 22, Theme::Success);
 
-            ImGui::SetCursorPosX(
-                (ImGui::GetWindowWidth() - formWidth)
-                / 2.0f
-            );
+            DrawTextInput({ fieldX, 245, fieldW, 48 }, "Amount to Deposit", depositBuf, sizeof(depositBuf),
+                          ActiveField::DepositAmount, activeField, false, true, true);
 
-            ImGui::BeginChild(
-                "DepositForm",
-                ImVec2(
-                    formWidth,
-                    450
-                ),
-                true
-            );
-
-            ImGui::Text(
-                "Current Balance: Rs. %.2f",
-                loggedInAccount->getBalance()
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Amount to Deposit"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputDouble(
-                "##DepositAmount",
-                &depositAmount,
-                0,
-                0,
-                "%.2f"
-            );
-
-            ImGui::Spacing();
-            ImGui::Spacing();
-
-            if (ImGui::Button(
-                    "DEPOSIT",
-                    ImVec2(
-                        285,
-                        60
-                    )))
+            float halfW = (fieldW - 20.0f) / 2.0f;
+            if (DrawButton({ fieldX, 345, halfW, 58 }, "DEPOSIT", 20, Theme::Accent))
             {
                 depositMessage = true;
-
-                if (depositAmount <= 0)
+                double amt = ParseDoubleSafe(depositBuf);
+                if (amt <= 0.0)
                 {
-                    depositStatus =
-                        "Invalid deposit amount.";
+                    depositIsError = true;
+                    depositStatus = "Invalid deposit amount.";
                 }
                 else
                 {
-                    loggedInAccount->deposit(
-                        depositAmount
-                    );
-
-                    loggedInAccount->addTransaction(
-                        Transaction(
-                            "Deposit",
-                            depositAmount,
-                            "Money deposited into account"
-                        )
-                    );
-
+                    loggedInAccount->deposit(amt);
+                    loggedInAccount->addTransaction(Transaction("Deposit", amt, "Money deposited into account"));
                     bank.saveData();
-
                     bank.saveTransactions();
-
-                    depositStatus =
-                        "Deposit successful!";
+                    depositIsError = false;
+                    depositStatus = "Deposit successful!";
                 }
             }
-
-            ImGui::SameLine();
-
-            if (ImGui::Button(
-                    "BACK",
-                    ImVec2(
-                        285,
-                        60
-                    )))
+            if (DrawButton({ fieldX + halfW + 20.0f, 345, halfW, 58 }, "BACK", 20))
             {
-                currentScreen =
-                    Screen::Dashboard;
+                activeField = ActiveField::None;
+                currentScreen = Screen::Dashboard;
             }
 
             if (depositMessage)
             {
-                ImGui::Separator();
-
-                ImGui::Text(
-                    "%s",
-                    depositStatus.c_str()
-                );
+                DrawText(depositStatus.c_str(), static_cast<int>(fieldX), 445, 21,
+                         depositIsError ? Theme::Error : Theme::Success);
             }
-
-            ImGui::EndChild();
         }
-
-        else if (
-            currentScreen ==
-            Screen::Withdraw
-        )
+        else if (currentScreen == Screen::Withdraw && loggedInAccount != nullptr)
         {
-            ImGui::SetCursorPosY(70);
+            DrawCenteredText("WITHDRAW MONEY", 65, 30, Theme::Text);
 
-            CenterText(
-                "WITHDRAW MONEY"
-            );
+            float formW = 620.0f;
+            float formX = (w - formW) / 2.0f;
+            Rectangle panel = { formX, 125, formW, 410 };
+            DrawRectangleRec(panel, Theme::Panel);
+            DrawRectangleLinesEx(panel, 1.5f, Theme::PanelBorder);
 
-            ImGui::Spacing();
+            float fieldW = formW - 60.0f;
+            float fieldX = formX + 30.0f;
 
-            float formWidth = 600;
+            char bal[100];
+            std::snprintf(bal, sizeof(bal), "Current Balance: Rs. %.2f", loggedInAccount->getBalance());
+            DrawText(bal, static_cast<int>(fieldX), 160, 22, Theme::Success);
 
-            ImGui::SetCursorPosX(
-                (ImGui::GetWindowWidth() - formWidth)
-                / 2.0f
-            );
+            DrawTextInput({ fieldX, 245, fieldW, 48 }, "Amount to Withdraw", withdrawBuf, sizeof(withdrawBuf),
+                          ActiveField::WithdrawAmount, activeField, false, true, true);
 
-            ImGui::BeginChild(
-                "WithdrawForm",
-                ImVec2(
-                    formWidth,
-                    450
-                ),
-                true
-            );
-
-            ImGui::Text(
-                "Current Balance: Rs. %.2f",
-                loggedInAccount->getBalance()
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Amount to Withdraw"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputDouble(
-                "##WithdrawAmount",
-                &withdrawAmount,
-                0,
-                0,
-                "%.2f"
-            );
-
-            ImGui::Spacing();
-            ImGui::Spacing();
-
-            if (ImGui::Button(
-                    "WITHDRAW",
-                    ImVec2(
-                        285,
-                        60
-                    )))
+            float halfW = (fieldW - 20.0f) / 2.0f;
+            if (DrawButton({ fieldX, 345, halfW, 58 }, "WITHDRAW", 20, Theme::Accent))
             {
                 withdrawMessage = true;
-
-                if (withdrawAmount <= 0)
+                double amt = ParseDoubleSafe(withdrawBuf);
+                if (amt <= 0.0)
                 {
-                    withdrawStatus =
-                        "Invalid withdrawal amount.";
+                    withdrawIsError = true;
+                    withdrawStatus = "Invalid withdrawal amount.";
                 }
-
-                else if (
-                    loggedInAccount->withdraw(
-                        withdrawAmount
-                    ))
+                else if (loggedInAccount->withdraw(amt))
                 {
-                    loggedInAccount->addTransaction(
-                        Transaction(
-                            "Withdrawal",
-                            withdrawAmount,
-                            "Money withdrawn from account"
-                        )
-                    );
-
+                    loggedInAccount->addTransaction(Transaction("Withdrawal", amt, "Money withdrawn from account"));
                     bank.saveData();
-
                     bank.saveTransactions();
-
-                    withdrawStatus =
-                        "Withdrawal successful!";
+                    withdrawIsError = false;
+                    withdrawStatus = "Withdrawal successful!";
                 }
-
                 else
                 {
-                    withdrawStatus =
-                        "Withdrawal failed. "
-                        "Insufficient balance.";
+                    withdrawIsError = true;
+                    withdrawStatus = "Withdrawal failed. Insufficient balance.";
                 }
             }
-
-            ImGui::SameLine();
-
-            if (ImGui::Button(
-                    "BACK",
-                    ImVec2(
-                        285,
-                        60
-                    )))
+            if (DrawButton({ fieldX + halfW + 20.0f, 345, halfW, 58 }, "BACK", 20))
             {
-                currentScreen =
-                    Screen::Dashboard;
+                activeField = ActiveField::None;
+                currentScreen = Screen::Dashboard;
             }
 
             if (withdrawMessage)
             {
-                ImGui::Separator();
-
-                ImGui::Text(
-                    "%s",
-                    withdrawStatus.c_str()
-                );
+                DrawText(withdrawStatus.c_str(), static_cast<int>(fieldX), 445, 21,
+                         withdrawIsError ? Theme::Error : Theme::Success);
             }
-
-            ImGui::EndChild();
         }
-
-        else if (
-            currentScreen ==
-            Screen::Transfer
-        )
+        else if (currentScreen == Screen::Transfer && loggedInAccount != nullptr)
         {
-            ImGui::SetCursorPosY(60);
+            DrawCenteredText("TRANSFER MONEY", 55, 30, Theme::Text);
 
-            CenterText(
-                "TRANSFER MONEY"
-            );
+            float formW = 650.0f;
+            float formX = (w - formW) / 2.0f;
+            Rectangle panel = { formX, 110, formW, 490 };
+            DrawRectangleRec(panel, Theme::Panel);
+            DrawRectangleLinesEx(panel, 1.5f, Theme::PanelBorder);
 
-            ImGui::Spacing();
+            float fieldW = formW - 60.0f;
+            float fieldX = formX + 30.0f;
 
-            float formWidth = 650;
+            char bal[100];
+            std::snprintf(bal, sizeof(bal), "Your Balance: Rs. %.2f", loggedInAccount->getBalance());
+            DrawText(bal, static_cast<int>(fieldX), 145, 22, Theme::Success);
 
-            ImGui::SetCursorPosX(
-                (ImGui::GetWindowWidth() - formWidth)
-                / 2.0f
-            );
+            DrawTextInput({ fieldX, 225, fieldW, 48 }, "Recipient Account Number", recipientBuf, sizeof(recipientBuf),
+                          ActiveField::TransferRecipient, activeField, false, true, false);
+            DrawTextInput({ fieldX, 320, fieldW, 48 }, "Amount", transferAmountBuf, sizeof(transferAmountBuf),
+                          ActiveField::TransferAmount, activeField, false, true, true);
 
-            ImGui::BeginChild(
-                "TransferForm",
-                ImVec2(
-                    formWidth,
-                    500
-                ),
-                true
-            );
-
-            ImGui::Text(
-                "Your Balance: Rs. %.2f",
-                loggedInAccount->getBalance()
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Recipient Account Number"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputInt(
-                "##Recipient",
-                &recipientAccountNumber
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Amount"
-            );
-
-            ImGui::SetNextItemWidth(-1);
-
-            ImGui::InputDouble(
-                "##TransferAmount",
-                &transferAmount,
-                0,
-                0,
-                "%.2f"
-            );
-
-            ImGui::Spacing();
-            ImGui::Spacing();
-
-            if (ImGui::Button(
-                    "TRANSFER",
-                    ImVec2(
-                        310,
-                        60
-                    )))
+            float halfW = (fieldW - 20.0f) / 2.0f;
+            if (DrawButton({ fieldX, 415, halfW, 58 }, "TRANSFER", 20, Theme::Accent))
             {
                 transferMessage = true;
+                int recipientNum = ParseIntSafe(recipientBuf);
+                double amt = ParseDoubleSafe(transferAmountBuf);
 
-                if (recipientAccountNumber <= 0)
+                if (recipientNum <= 0)
                 {
-                    transferStatus =
-                        "Invalid recipient account.";
+                    transferIsError = true;
+                    transferStatus = "Invalid recipient account.";
                 }
-
-                else if (
-                    recipientAccountNumber ==
-                    loggedInAccount->getAccountNumber()
-                )
+                else if (recipientNum == loggedInAccount->getAccountNumber())
                 {
-                    transferStatus =
-                        "You cannot transfer money "
-                        "to your own account.";
+                    transferIsError = true;
+                    transferStatus = "You cannot transfer money to your own account.";
                 }
-
-                else if (transferAmount <= 0)
+                else if (amt <= 0.0)
                 {
-                    transferStatus =
-                        "Invalid transfer amount.";
+                    transferIsError = true;
+                    transferStatus = "Invalid transfer amount.";
                 }
-
                 else
                 {
-                    Account* recipient =
-                        bank.findAccount(
-                            recipientAccountNumber
-                        );
-
+                    Account* recipient = bank.findAccount(recipientNum);
                     if (recipient == nullptr)
                     {
-                        transferStatus =
-                            "Recipient account not found.";
+                        transferIsError = true;
+                        transferStatus = "Recipient account not found.";
                     }
-
-                    else if (
-                        !loggedInAccount->withdraw(
-                            transferAmount
-                        ))
+                    else if (!loggedInAccount->withdraw(amt))
                     {
-                        transferStatus =
-                            "Transfer failed. "
-                            "Insufficient balance.";
+                        transferIsError = true;
+                        transferStatus = "Transfer failed. Insufficient balance.";
                     }
-
                     else
                     {
-                        recipient->deposit(
-                            transferAmount
-                        );
-
-                        loggedInAccount->addTransaction(
-                            Transaction(
-                                "Transfer",
-                                transferAmount,
-                                "Sent to " +
-                                recipient->getName()
-                            )
-                        );
-
-                        recipient->addTransaction(
-                            Transaction(
-                                "Transfer",
-                                transferAmount,
-                                "Received from " +
-                                loggedInAccount->getName()
-                            )
-                        );
-
+                        recipient->deposit(amt);
+                        loggedInAccount->addTransaction(Transaction("Transfer", amt, "Sent to " + recipient->getName()));
+                        recipient->addTransaction(Transaction("Transfer", amt, "Received from " + loggedInAccount->getName()));
                         bank.saveData();
-
                         bank.saveTransactions();
-
-                        transferStatus =
-                            "Transfer successful!";
+                        transferIsError = false;
+                        transferStatus = "Transfer successful!";
                     }
                 }
             }
-
-            ImGui::SameLine();
-
-            if (ImGui::Button(
-                    "BACK",
-                    ImVec2(
-                        310,
-                        60
-                    )))
+            if (DrawButton({ fieldX + halfW + 20.0f, 415, halfW, 58 }, "BACK", 20))
             {
-                currentScreen =
-                    Screen::Dashboard;
+                activeField = ActiveField::None;
+                currentScreen = Screen::Dashboard;
             }
 
             if (transferMessage)
             {
-                ImGui::Separator();
+                DrawText(transferStatus.c_str(), static_cast<int>(fieldX), 515, 20,
+                         transferIsError ? Theme::Error : Theme::Success);
+            }
+        }
+        else if (currentScreen == Screen::Transactions && loggedInAccount != nullptr)
+        {
+            DrawCenteredText("TRANSACTION HISTORY", 40, 30, Theme::Text);
 
-                ImGui::Text(
-                    "%s",
-                    transferStatus.c_str()
-                );
+            Rectangle listBox = { 60.0f, 95.0f, static_cast<float>(w - 120), 530.0f };
+            DrawRectangleRec(listBox, Theme::Panel);
+            DrawRectangleLinesEx(listBox, 1.5f, Theme::PanelBorder);
+
+            const auto& transactions = loggedInAccount->getTransactions();
+            float rowHeight = 105.0f;
+            float contentHeight = transactions.size() * rowHeight;
+            float maxScroll = std::max(0.0f, contentHeight - (listBox.height - 20.0f));
+
+            if (CheckCollisionPointRec(GetMousePosition(), listBox))
+            {
+                txScrollY -= GetMouseWheelMove() * 45.0f;
+                txScrollY = std::clamp(txScrollY, 0.0f, maxScroll);
             }
 
-            ImGui::EndChild();
-        }
-
-        else if (
-            currentScreen ==
-            Screen::Transactions
-        )
-        {
-            ImGui::SetCursorPosY(50);
-
-            CenterText(
-                "TRANSACTION HISTORY"
-            );
-
-            ImGui::Spacing();
-
-            ImGui::BeginChild(
-                "TransactionList",
-                ImVec2(
-                    -1,
-                    500
-                ),
-                true
-            );
-
-            const auto& transactions =
-                loggedInAccount->getTransactions();
+            BeginScissorMode(static_cast<int>(listBox.x + 1), static_cast<int>(listBox.y + 1),
+                             static_cast<int>(listBox.width - 2), static_cast<int>(listBox.height - 2));
 
             if (transactions.empty())
             {
-                CenterText(
-                    "No transactions found."
-                );
+                DrawCenteredText("No transactions found.", static_cast<int>(listBox.y + 240), 22, Theme::Muted);
             }
             else
             {
-                for (
-                    size_t i = 0;
-                    i < transactions.size();
-                    ++i
-                )
+                for (size_t i = 0; i < transactions.size(); ++i)
                 {
-                    const Transaction& transaction =
-                        transactions[i];
+                    const Transaction& tx = transactions[i];
+                    float y = listBox.y + 16.0f + i * rowHeight - txScrollY;
 
-                    ImGui::Separator();
+                    char hdr[80], amtStr[100];
+                    std::snprintf(hdr, sizeof(hdr), "Transaction #%zu  |  Type: %s", i + 1, tx.getType().c_str());
+                    std::snprintf(amtStr, sizeof(amtStr), "Amount: Rs. %.2f  |  Details: %s",
+                                  tx.getAmount(), tx.getDetails().c_str());
 
-                    ImGui::Text(
-                        "Transaction #%zu",
-                        i + 1
-                    );
-
-                    ImGui::Text(
-                        "Type: %s",
-                        transaction.getType().c_str()
-                    );
-
-                    ImGui::Text(
-                        "Amount: Rs. %.2f",
-                        transaction.getAmount()
-                    );
-
-                    ImGui::Text(
-                        "Details: %s",
-                        transaction.getDetails().c_str()
-                    );
-
-                    ImGui::Spacing();
+                    DrawText(hdr, static_cast<int>(listBox.x + 24), static_cast<int>(y), 20, Theme::Text);
+                    DrawText(amtStr, static_cast<int>(listBox.x + 24), static_cast<int>(y + 30), 19, Theme::Muted);
+                    DrawLine(static_cast<int>(listBox.x + 20), static_cast<int>(y + 78),
+                             static_cast<int>(listBox.x + listBox.width - 20), static_cast<int>(y + 78),
+                             Theme::PanelBorder);
                 }
             }
 
-            ImGui::EndChild();
+            EndScissorMode();
 
-            ImGui::Spacing();
-
-            if (ImGui::Button(
-                    "BACK TO DASHBOARD",
-                    ImVec2(
-                        350,
-                        60
-                    )))
+            if (DrawButton({ 60.0f, 650.0f, 340.0f, 60.0f }, "BACK TO DASHBOARD", 20))
             {
-                currentScreen =
-                    Screen::Dashboard;
+                currentScreen = Screen::Dashboard;
             }
         }
-
-        else if (
-            currentScreen ==
-            Screen::AccountDetails
-        )
+        else if (currentScreen == Screen::AccountDetails && loggedInAccount != nullptr)
         {
-            ImGui::SetCursorPosY(60);
+            DrawCenteredText("ACCOUNT DETAILS", 50, 30, Theme::Text);
 
-            CenterText(
-                "ACCOUNT DETAILS"
-            );
+            float boxW = 660.0f;
+            float boxX = (w - boxW) / 2.0f;
+            Rectangle panel = { boxX, 105, boxW, 540 };
+            DrawRectangleRec(panel, Theme::Panel);
+            DrawRectangleLinesEx(panel, 1.5f, Theme::PanelBorder);
 
-            ImGui::Spacing();
+            int x = static_cast<int>(boxX + 36);
+            DrawText("ACCOUNT INFORMATION", x, 135, 22, Theme::Accent);
+            DrawLine(x, 168, static_cast<int>(boxX + boxW - 36), 168, Theme::PanelBorder);
 
-            float detailsWidth = 650;
+            char buf[160];
+            DrawText("Account Number", x, 195, 18, Theme::Muted);
+            std::snprintf(buf, sizeof(buf), "%d", loggedInAccount->getAccountNumber());
+            DrawText(buf, x, 220, 24, Theme::Text);
 
-            ImGui::SetCursorPosX(
-                (ImGui::GetWindowWidth() - detailsWidth)
-                / 2.0f
-            );
+            DrawText("Account Holder", x, 270, 18, Theme::Muted);
+            DrawText(loggedInAccount->getName().c_str(), x, 295, 24, Theme::Text);
 
-            ImGui::BeginChild(
-                "AccountDetails",
-                ImVec2(
-                    detailsWidth,
-                    500
-                ),
-                true
-            );
+            DrawText("Current Balance", x, 345, 18, Theme::Muted);
+            std::snprintf(buf, sizeof(buf), "Rs. %.2f", loggedInAccount->getBalance());
+            DrawText(buf, x, 370, 24, Theme::Success);
 
-            ImGui::Text(
-                "ACCOUNT INFORMATION"
-            );
+            DrawText("Number of Transactions", x, 420, 18, Theme::Muted);
+            std::snprintf(buf, sizeof(buf), "%zu", loggedInAccount->getTransactions().size());
+            DrawText(buf, x, 445, 24, Theme::Text);
 
-            ImGui::Separator();
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Account Number"
-            );
-
-            ImGui::Text(
-                "%d",
-                loggedInAccount->getAccountNumber()
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Account Holder"
-            );
-
-            ImGui::Text(
-                "%s",
-                loggedInAccount->getName().c_str()
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Current Balance"
-            );
-
-            ImGui::Text(
-                "Rs. %.2f",
-                loggedInAccount->getBalance()
-            );
-
-            ImGui::Spacing();
-
-            ImGui::Text(
-                "Number of Transactions"
-            );
-
-            ImGui::Text(
-                "%zu",
-                loggedInAccount->getTransactions().size()
-            );
-
-            ImGui::Spacing();
-            ImGui::Spacing();
-
-            if (ImGui::Button(
-                    "BACK TO DASHBOARD",
-                    ImVec2(
-                        600,
-                        60
-                    )))
+            if (DrawButton({ boxX + 30.0f, 545.0f, boxW - 60.0f, 62.0f }, "BACK TO DASHBOARD", 20, Theme::Accent))
             {
-                currentScreen =
-                    Screen::Dashboard;
+                currentScreen = Screen::Dashboard;
             }
-
-            ImGui::EndChild();
         }
 
-        ImGui::End();
-
-        ImGui::Render();
-
-        int displayWidth;
-
-        int displayHeight;
-
-        glfwGetFramebufferSize(
-            window,
-            &displayWidth,
-            &displayHeight
-        );
-
-        glViewport(
-            0,
-            0,
-            displayWidth,
-            displayHeight
-        );
-
-        glClearColor(
-            0.04f,
-            0.04f,
-            0.06f,
-            1.0f
-        );
-
-        glClear(
-            GL_COLOR_BUFFER_BIT
-        );
-
-        ImGui_ImplOpenGL3_RenderDrawData(
-            ImGui::GetDrawData()
-        );
-
-        glfwSwapBuffers(window);
+        EndDrawing();
     }
 
-    ImGui_ImplOpenGL3_Shutdown();
-
-    ImGui_ImplGlfw_Shutdown();
-
-    ImGui::DestroyContext();
-
-    glfwDestroyWindow(window);
-
-    glfwTerminate();
-
+    CloseWindow();
     return 0;
 }
