@@ -1,0 +1,194 @@
+[
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I\"E:/Aarush/coding folder/c++ files/Account_Database/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -O3 -DNDEBUG -std=gnu++17 -fdiagnostics-color=always -o CMakeFiles\\Account_Database.dir\\gui.cpp.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\gui.cpp\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/gui.cpp",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/CMakeFiles/Account_Database.dir/gui.cpp.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I\"E:/Aarush/coding folder/c++ files/Account_Database/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -O3 -DNDEBUG -std=gnu++17 -fdiagnostics-color=always -o CMakeFiles\\Account_Database.dir\\src\\Account.cpp.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\src\\Account.cpp\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/src/Account.cpp",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/CMakeFiles/Account_Database.dir/src/Account.cpp.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I\"E:/Aarush/coding folder/c++ files/Account_Database/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -O3 -DNDEBUG -std=gnu++17 -fdiagnostics-color=always -o CMakeFiles\\Account_Database.dir\\src\\Bank.cpp.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\src\\Bank.cpp\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/src/Bank.cpp",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/CMakeFiles/Account_Database.dir/src/Bank.cpp.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I\"E:/Aarush/coding folder/c++ files/Account_Database/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -O3 -DNDEBUG -std=gnu++17 -fdiagnostics-color=always -o CMakeFiles\\Account_Database.dir\\src\\Transaction.cpp.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\src\\Transaction.cpp\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/src/Transaction.cpp",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/CMakeFiles/Account_Database.dir/src/Transaction.cpp.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -isystem \"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=gnu99 -fdiagnostics-color=always -o _deps\\raylib-build\\raylib\\CMakeFiles\\raylib.dir\\raudio.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\raudio.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/raudio.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/raudio.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -isystem \"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=gnu99 -fdiagnostics-color=always -o _deps\\raylib-build\\raylib\\CMakeFiles\\raylib.dir\\rcore.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\rcore.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/rcore.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rcore.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -isystem \"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=gnu99 -fdiagnostics-color=always -o _deps\\raylib-build\\raylib\\CMakeFiles\\raylib.dir\\rmodels.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\rmodels.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/rmodels.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rmodels.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -isystem \"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=gnu99 -fdiagnostics-color=always -o _deps\\raylib-build\\raylib\\CMakeFiles\\raylib.dir\\rshapes.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\rshapes.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/rshapes.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rshapes.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -isystem \"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=gnu99 -fdiagnostics-color=always -o _deps\\raylib-build\\raylib\\CMakeFiles\\raylib.dir\\rtext.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\rtext.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/rtext.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtext.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -isystem \"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=gnu99 -fdiagnostics-color=always -o _deps\\raylib-build\\raylib\\CMakeFiles\\raylib.dir\\rtextures.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\rtextures.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/rtextures.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtextures.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src\" -isystem \"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=gnu99 -fdiagnostics-color=always -o _deps\\raylib-build\\raylib\\CMakeFiles\\raylib.dir\\utils.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\utils.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/utils.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/utils.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\context.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\context.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/context.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/context.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\init.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\init.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/init.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/init.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\input.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\input.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/input.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/input.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\monitor.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\monitor.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/monitor.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/monitor.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\platform.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\platform.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/platform.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/platform.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\vulkan.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\vulkan.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/vulkan.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/vulkan.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\window.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\window.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/window.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/window.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\egl_context.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\egl_context.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/egl_context.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/egl_context.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\osmesa_context.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\osmesa_context.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/osmesa_context.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/osmesa_context.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\null_init.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\null_init.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/null_init.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_init.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\null_monitor.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\null_monitor.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/null_monitor.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_monitor.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\null_window.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\null_window.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/null_window.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_window.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\null_joystick.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\null_joystick.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/null_joystick.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_joystick.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\win32_module.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\win32_module.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/win32_module.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_module.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\win32_time.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\win32_time.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/win32_time.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_time.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\win32_thread.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\win32_thread.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/win32_thread.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_thread.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\win32_init.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\win32_init.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/win32_init.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_init.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\win32_joystick.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\win32_joystick.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/win32_joystick.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_joystick.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\win32_monitor.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\win32_monitor.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/win32_monitor.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_monitor.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\win32_window.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\win32_window.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/win32_window.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_window.c.obj"
+},
+{
+  "directory": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNICODE -DWINVER=0x0501 -D_GLFW_WIN32 -D_UNICODE -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/include\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src\" -I\"E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src\" -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -O3 -DNDEBUG -std=c99 -fdiagnostics-color=always -Wall -o _deps\\raylib-build\\raylib\\external\\glfw\\src\\CMakeFiles\\glfw.dir\\wgl_context.c.obj -c \"E:\\Aarush\\coding folder\\c++ files\\Account_Database\\cmake-build-release\\_deps\\raylib-src\\src\\external\\glfw\\src\\wgl_context.c\"",
+  "file": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-src/src/external/glfw/src/wgl_context.c",
+  "output": "E:/Aarush/coding folder/c++ files/Account_Database/cmake-build-release/_deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/wgl_context.c.obj"
+}
+]
